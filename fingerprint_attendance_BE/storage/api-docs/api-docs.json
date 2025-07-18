@@ -1,0 +1,2210 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Fingerprint Attendance API",
+        "description": "API documentation for the Fingerprint-based Attendance System",
+        "contact": {
+            "name": "API Support",
+            "email": "admin@example.com"
+        },
+        "license": {
+            "name": "MIT",
+            "url": "https://opensource.org/licenses/MIT"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://127.0.0.1:8000",
+            "description": "API Server"
+        }
+    ],
+    "paths": {
+        "/api/analytics/overview": {
+            "get": {
+                "tags": [
+                    "Analytics"
+                ],
+                "summary": "Get overview statistics",
+                "operationId": "4c9156368de28d96730f9e467e606324",
+                "parameters": [
+                    {
+                        "name": "period",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "week",
+                                "month",
+                                "semester",
+                                "year"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "overall_attendance_rate": {
+                                            "type": "number",
+                                            "format": "float"
+                                        },
+                                        "attendance_rate_change": {
+                                            "type": "number",
+                                            "format": "float"
+                                        },
+                                        "total_classes": {
+                                            "type": "integer"
+                                        },
+                                        "total_classes_change": {
+                                            "type": "integer"
+                                        },
+                                        "students_below_threshold": {
+                                            "type": "integer"
+                                        },
+                                        "students_below_threshold_change": {
+                                            "type": "integer"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/analytics/attendance-by-day": {
+            "get": {
+                "tags": [
+                    "Analytics"
+                ],
+                "summary": "Get attendance statistics by day of week",
+                "operationId": "4d741dcf5f83cc5b357c0f31363e555b",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "day": {
+                                                "type": "string"
+                                            },
+                                            "attendance_rate": {
+                                                "type": "number",
+                                                "format": "float"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/analytics/attendance-by-time": {
+            "get": {
+                "tags": [
+                    "Analytics"
+                ],
+                "summary": "Get attendance statistics by time of day",
+                "operationId": "f1afae50e4bbc0cb4682ea88e86266bb",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "time_range": {
+                                                "type": "string"
+                                            },
+                                            "attendance_rate": {
+                                                "type": "number",
+                                                "format": "float"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/analytics/monthly-trend": {
+            "get": {
+                "tags": [
+                    "Analytics"
+                ],
+                "summary": "Get monthly attendance trends",
+                "operationId": "d349b7b9f8cc308ba57c705d726f8587",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "month": {
+                                                "type": "string"
+                                            },
+                                            "attendance_rate": {
+                                                "type": "number",
+                                                "format": "float"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/analytics/department-stats": {
+            "get": {
+                "tags": [
+                    "Analytics"
+                ],
+                "summary": "Get attendance statistics by department",
+                "operationId": "bf5da75b7f64b2e0e3eb1798661c2872",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "name": {
+                                                "type": "string"
+                                            },
+                                            "attendance_rate": {
+                                                "type": "number",
+                                                "format": "float"
+                                            },
+                                            "trend": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "up",
+                                                    "down",
+                                                    "stable"
+                                                ]
+                                            },
+                                            "total_classes": {
+                                                "type": "integer"
+                                            },
+                                            "total_students": {
+                                                "type": "integer"
+                                            },
+                                            "at_risk_students": {
+                                                "type": "integer"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/analytics/student-stats": {
+            "get": {
+                "tags": [
+                    "Analytics"
+                ],
+                "summary": "Get student attendance statistics",
+                "operationId": "9d94a04efa5893ea87470e2ef69bc305",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "distribution": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "range": {
+                                                        "type": "string"
+                                                    },
+                                                    "count": {
+                                                        "type": "integer"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        },
+                                        "top_students": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "department": {
+                                                        "type": "string"
+                                                    },
+                                                    "year": {
+                                                        "type": "string"
+                                                    },
+                                                    "attendance_rate": {
+                                                        "type": "number",
+                                                        "format": "float"
+                                                    },
+                                                    "consecutive_days": {
+                                                        "type": "integer"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/attendance/record": {
+            "post": {
+                "tags": [
+                    "Attendance"
+                ],
+                "summary": "Record attendance using fingerprint",
+                "operationId": "2e595f3afd2a940669f2387d2f8d4f4a",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "student_id",
+                                    "fingerprint_data"
+                                ],
+                                "properties": {
+                                    "student_id": {
+                                        "type": "string",
+                                        "example": "STU123"
+                                    },
+                                    "fingerprint_data": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Attendance recorded successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "attendance": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
+        "/api/attendance/timetable/{timetable_id}": {
+            "get": {
+                "tags": [
+                    "Attendance"
+                ],
+                "summary": "Get attendance records for a specific timetable",
+                "operationId": "dcb7f5d327fe362a0c38dc514bb01f2b",
+                "parameters": [
+                    {
+                        "name": "timetable_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of attendance records",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "id": {
+                                                "type": "string"
+                                            },
+                                            "student": {
+                                                "type": "object"
+                                            },
+                                            "time_in": {
+                                                "type": "string"
+                                            },
+                                            "is_approved": {
+                                                "type": "boolean"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/attendance/{id}/approve": {
+            "post": {
+                "tags": [
+                    "Attendance"
+                ],
+                "summary": "Approve attendance record",
+                "operationId": "07bfa9c869c8867fd4fd2fd13585f59c",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Attendance approved successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "attendance": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Attendance record not found"
+                    }
+                }
+            }
+        },
+        "/api/auth/login": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Staff login",
+                "operationId": "dd51a484b7fa0f97c7680fdbde14cf5f",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login successful",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "token": {
+                                            "type": "string"
+                                        },
+                                        "user": {
+                                            "type": "object"
+                                        },
+                                        "role": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Invalid credentials"
+                    }
+                }
+            }
+        },
+        "/api/auth/logout": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Staff logout",
+                "operationId": "df9bdc6c7a6d9f20b983526b2ec0f698",
+                "responses": {
+                    "200": {
+                        "description": "Logout successful"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/dashboard/stats": {
+            "get": {
+                "tags": [
+                    "Dashboard"
+                ],
+                "summary": "Get overall dashboard statistics",
+                "operationId": "97f93f93be9753e12dfa48ed63db092c",
+                "responses": {
+                    "200": {
+                        "description": "Dashboard statistics retrieved successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "total_students": {
+                                            "type": "integer"
+                                        },
+                                        "new_students_this_week": {
+                                            "type": "integer"
+                                        },
+                                        "todays_attendance_percentage": {
+                                            "type": "number"
+                                        },
+                                        "attendance_change": {
+                                            "type": "number"
+                                        },
+                                        "low_attendance_count": {
+                                            "type": "integer"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/dashboard/live-feed": {
+            "get": {
+                "tags": [
+                    "Dashboard"
+                ],
+                "summary": "Get live attendance feed",
+                "operationId": "0311ae21d0a0282da3f9d20d4352206f",
+                "responses": {
+                    "200": {
+                        "description": "Live attendance feed retrieved successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "id": {
+                                                "type": "integer"
+                                            },
+                                            "name": {
+                                                "type": "string"
+                                            },
+                                            "time": {
+                                                "type": "string"
+                                            },
+                                            "status": {
+                                                "type": "string"
+                                            },
+                                            "course": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/dashboard/department-attendance": {
+            "get": {
+                "tags": [
+                    "Dashboard"
+                ],
+                "summary": "Get attendance by department",
+                "operationId": "d867bc48c0c296c0c8433c3df93b79d4",
+                "responses": {
+                    "200": {
+                        "description": "Department attendance statistics retrieved successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "name": {
+                                                "type": "string"
+                                            },
+                                            "attendance": {
+                                                "type": "number"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/dashboard/recent-attendance": {
+            "get": {
+                "tags": [
+                    "Dashboard"
+                ],
+                "summary": "Get recent attendance records",
+                "operationId": "07baba005de79e768d0fb562326c6250",
+                "responses": {
+                    "200": {
+                        "description": "Recent attendance records retrieved successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "id": {
+                                                "type": "integer"
+                                            },
+                                            "name": {
+                                                "type": "string"
+                                            },
+                                            "studentId": {
+                                                "type": "string"
+                                            },
+                                            "time": {
+                                                "type": "string"
+                                            },
+                                            "date": {
+                                                "type": "string"
+                                            },
+                                            "subject": {
+                                                "type": "string"
+                                            },
+                                            "status": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/departments": {
+            "get": {
+                "tags": [
+                    "Departments"
+                ],
+                "summary": "Get all departments",
+                "operationId": "e8478e3a557995e1da564073521762f6",
+                "responses": {
+                    "200": {
+                        "description": "List of departments",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "id": {
+                                                "type": "string",
+                                                "format": "uuid"
+                                            },
+                                            "name": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/fingerprints": {
+            "post": {
+                "tags": [
+                    "Fingerprints"
+                ],
+                "summary": "Store fingerprint for a student",
+                "operationId": "889e4a67eeb7de33a54831c93a056e0c",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "student_id",
+                                    "fingerprint_data"
+                                ],
+                                "properties": {
+                                    "student_id": {
+                                        "type": "string",
+                                        "example": "STU123"
+                                    },
+                                    "fingerprint_data": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Fingerprint stored successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "fingerprint": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
+        "/api/fingerprints/student/{student_id}": {
+            "get": {
+                "tags": [
+                    "Fingerprints"
+                ],
+                "summary": "Get fingerprints for a student",
+                "operationId": "ba9c77779eb1f3078b4641f9dc874548",
+                "parameters": [
+                    {
+                        "name": "student_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of fingerprints",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "id": {
+                                                "type": "string"
+                                            },
+                                            "student_id": {
+                                                "type": "string"
+                                            },
+                                            "created_at": {
+                                                "type": "string",
+                                                "format": "date-time"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Student not found"
+                    }
+                }
+            }
+        },
+        "/api/fingerprints/{id}": {
+            "delete": {
+                "tags": [
+                    "Fingerprints"
+                ],
+                "summary": "Delete a fingerprint",
+                "operationId": "d49c58541bf32da619d647eb9a4261f4",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Fingerprint deleted successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Fingerprint not found"
+                    }
+                }
+            }
+        },
+        "/api/instructors/{id}/classes": {
+            "get": {
+                "tags": [
+                    "Instructors"
+                ],
+                "summary": "Get all classes assigned to the instructor",
+                "operationId": "7fe3037a67ca43122361ab22d6dd6575",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Instructor user ID",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of classes",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "classes": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Instructor not found"
+                    }
+                }
+            }
+        },
+        "/api/instructors/{id}/students": {
+            "get": {
+                "tags": [
+                    "Instructors"
+                ],
+                "summary": "Get all students in the instructor's classes",
+                "operationId": "997d5b37d396c2b4b5b80304fe111290",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Instructor user ID",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of students",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "students": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Instructor not found"
+                    }
+                }
+            }
+        },
+        "/api/instructors/{id}/attendance-report": {
+            "get": {
+                "tags": [
+                    "Instructors"
+                ],
+                "summary": "Get attendance report for all students in instructor's classes",
+                "operationId": "b7a197811f7f5f60cd939fb1791bd8f9",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Instructor user ID",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Attendance report",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "attendance_report": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Instructor not found"
+                    }
+                }
+            }
+        },
+        "/api/instructors/{id}/student-report": {
+            "post": {
+                "tags": [
+                    "Instructors"
+                ],
+                "summary": "Create a report for a specific student",
+                "operationId": "6b689eb43d69ccf8456e73828630835f",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Instructor user ID",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "student_id",
+                                    "report"
+                                ],
+                                "properties": {
+                                    "student_id": {
+                                        "type": "string"
+                                    },
+                                    "report": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Student report created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "instructor_id": {
+                                            "type": "string"
+                                        },
+                                        "student_id": {
+                                            "type": "string"
+                                        },
+                                        "report": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
+        "/api/scanner/stats": {
+            "get": {
+                "tags": [
+                    "Scanner"
+                ],
+                "summary": "Get current scanner statistics",
+                "description": "Returns total scans today, current active class info, and last scan details",
+                "operationId": "b62c0ebf8f898a29ac4c6cd651a810e0",
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "total_scans_today": {
+                                            "type": "integer"
+                                        },
+                                        "current_class": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string"
+                                                },
+                                                "subject": {
+                                                    "type": "string"
+                                                },
+                                                "subject_code": {
+                                                    "type": "string"
+                                                },
+                                                "start_time": {
+                                                    "type": "string"
+                                                },
+                                                "end_time": {
+                                                    "type": "string"
+                                                },
+                                                "total_students": {
+                                                    "type": "integer"
+                                                },
+                                                "present_students": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "type": "object",
+                                            "nullable": true
+                                        },
+                                        "last_scan": {
+                                            "properties": {
+                                                "student_name": {
+                                                    "type": "string"
+                                                },
+                                                "student_id": {
+                                                    "type": "string"
+                                                },
+                                                "timestamp": {
+                                                    "type": "string",
+                                                    "format": "date-time"
+                                                }
+                                            },
+                                            "type": "object",
+                                            "nullable": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/api/scanner/attendance/{classId}": {
+            "get": {
+                "tags": [
+                    "Scanner"
+                ],
+                "summary": "Get attendance records for current class",
+                "description": "Returns list of students with their attendance status for the specified class",
+                "operationId": "01d71e9bd43a1cae0cd6d772247a9522",
+                "parameters": [
+                    {
+                        "name": "classId",
+                        "in": "path",
+                        "description": "ID of the class",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "id": {
+                                                "type": "string"
+                                            },
+                                            "student_name": {
+                                                "type": "string"
+                                            },
+                                            "student_id": {
+                                                "type": "string"
+                                            },
+                                            "time_in": {
+                                                "type": "string",
+                                                "nullable": true
+                                            },
+                                            "status": {
+                                                "type": "string",
+                                                "enum": [
+                                                    "present",
+                                                    "absent",
+                                                    "late"
+                                                ]
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Class not found"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/api/scanner/mark-attendance": {
+            "post": {
+                "tags": [
+                    "Scanner"
+                ],
+                "summary": "Mark attendance using fingerprint",
+                "description": "Records attendance for a student using their fingerprint data",
+                "operationId": "1ca645a0bf1da99cbcf9c5049a918ffc",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "fingerprint_data",
+                                    "class_id"
+                                ],
+                                "properties": {
+                                    "fingerprint_data": {
+                                        "type": "string"
+                                    },
+                                    "class_id": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Attendance marked successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "attendance": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Fingerprint not recognized"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/api/scanner/last-scan": {
+            "get": {
+                "tags": [
+                    "Scanner"
+                ],
+                "summary": "Get last scan details",
+                "description": "Returns details of the most recent fingerprint scan",
+                "operationId": "9794b3071652f125d95c08fc092fa868",
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "student_name": {
+                                            "type": "string"
+                                        },
+                                        "student_id": {
+                                            "type": "string"
+                                        },
+                                        "timestamp": {
+                                            "type": "string",
+                                            "format": "date-time"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No scans found"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/api/staff/timetables": {
+            "get": {
+                "tags": [
+                    "Staff Timetable Management"
+                ],
+                "summary": "Get all timetables",
+                "operationId": "d2b3792e0572b0c35cec539dc991c130",
+                "responses": {
+                    "200": {
+                        "description": "List of timetables",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Timetable"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "403": {
+                        "description": "Unauthorized"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Staff Timetable Management"
+                ],
+                "summary": "Create a new timetable",
+                "operationId": "efb72c40ca10643e1147c13b5034e4e4",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Timetable"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Timetable created successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Timetable"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/staff/timetables/{id}": {
+            "get": {
+                "tags": [
+                    "Staff Timetable Management"
+                ],
+                "summary": "Get a specific timetable",
+                "operationId": "d39ecec4e4f07639d9fb98ab9a10df8a",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Timetable details",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Timetable"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Staff Timetable Management"
+                ],
+                "summary": "Update a timetable",
+                "operationId": "f7514970982085d6f0c49d0460f025ef",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Timetable"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Timetable updated successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Timetable"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Staff Timetable Management"
+                ],
+                "summary": "Delete a timetable",
+                "operationId": "7e0b39cf4fbcdffef52c7dd9e663eade",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Timetable deleted successfully"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/api/students": {
+            "get": {
+                "tags": [
+                    "Students"
+                ],
+                "summary": "Get all students",
+                "operationId": "5a54d6df45ca455ad022d2f7b9da9731",
+                "responses": {
+                    "200": {
+                        "description": "List of students",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "id": {
+                                                "type": "string"
+                                            },
+                                            "user_id": {
+                                                "type": "string"
+                                            },
+                                            "student_id": {
+                                                "type": "string"
+                                            },
+                                            "full_name": {
+                                                "type": "string"
+                                            },
+                                            "user": {
+                                                "properties": {
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "email": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/students/{id}": {
+            "get": {
+                "tags": [
+                    "Students"
+                ],
+                "summary": "Get student details",
+                "operationId": "5e2013c1980b929b399fa6e9296534b7",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Student ID",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Student details",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "id": {
+                                            "type": "string"
+                                        },
+                                        "user_id": {
+                                            "type": "string"
+                                        },
+                                        "student_id": {
+                                            "type": "string"
+                                        },
+                                        "full_name": {
+                                            "type": "string"
+                                        },
+                                        "user": {
+                                            "type": "object"
+                                        },
+                                        "attendances": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Student not found"
+                    }
+                }
+            }
+        },
+        "/api/students/search": {
+            "get": {
+                "tags": [
+                    "Students"
+                ],
+                "summary": "Search students by name or student ID",
+                "operationId": "eed15a3e7cdf7165d28502507a3af051",
+                "parameters": [
+                    {
+                        "name": "query",
+                        "in": "query",
+                        "description": "Search query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of matching students",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "id": {
+                                                "type": "string"
+                                            },
+                                            "student_id": {
+                                                "type": "string"
+                                            },
+                                            "full_name": {
+                                                "type": "string"
+                                            },
+                                            "user": {
+                                                "type": "object"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/students/stats": {
+            "get": {
+                "tags": [
+                    "Students"
+                ],
+                "summary": "Get student statistics with attendance data",
+                "operationId": "83877700a2d3c051320c25e9dac59b21",
+                "responses": {
+                    "200": {
+                        "description": "Student statistics retrieved successfully"
+                    }
+                }
+            }
+        },
+        "/api/students/{id}/stats": {
+            "get": {
+                "tags": [
+                    "Students"
+                ],
+                "summary": "Get detailed statistics for a specific student",
+                "operationId": "d8df44a40c6a7b220eada76e8e75a19b",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Student ID",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Student statistics retrieved successfully"
+                    },
+                    "404": {
+                        "description": "Student not found"
+                    }
+                }
+            }
+        },
+        "/api/students/{id}/attendance": {
+            "get": {
+                "tags": [
+                    "Students"
+                ],
+                "summary": "Get attendance records for a student",
+                "operationId": "5491a319105cb84eb7a97cda83fe6c52",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Student attendance records retrieved successfully"
+                    }
+                }
+            }
+        },
+        "/api/students/{id}/notify": {
+            "post": {
+                "tags": [
+                    "Students"
+                ],
+                "summary": "Send a notification to a student",
+                "operationId": "ca63bb4b038e9ff06520d071f0722cf8",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "message"
+                                ],
+                                "properties": {
+                                    "message": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Notification sent successfully"
+                    }
+                }
+            }
+        },
+        "/api/students/{id}/mark-absent": {
+            "post": {
+                "tags": [
+                    "Students"
+                ],
+                "summary": "Mark a student as absent for today's classes",
+                "operationId": "ee7c89cce93491123f927a234d90116f",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Student marked as absent successfully"
+                    }
+                }
+            }
+        },
+        "/api/timetables/today": {
+            "get": {
+                "tags": [
+                    "Timetables"
+                ],
+                "summary": "Get today's classes with their status",
+                "operationId": "72a3e3fb8726d037ebfc6c9a7427ce42",
+                "responses": {
+                    "200": {
+                        "description": "Today's classes retrieved successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "ongoing": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Timetable"
+                                            }
+                                        },
+                                        "upcoming": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Timetable"
+                                            }
+                                        },
+                                        "completed": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Timetable"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/timetables/week": {
+            "get": {
+                "tags": [
+                    "Timetables"
+                ],
+                "summary": "Get all classes for the week",
+                "operationId": "73e52b1d71703ae77fc4966740c54305",
+                "responses": {
+                    "200": {
+                        "description": "Weekly classes retrieved successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "monday": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Timetable"
+                                            }
+                                        },
+                                        "tuesday": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Timetable"
+                                            }
+                                        },
+                                        "wednesday": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Timetable"
+                                            }
+                                        },
+                                        "thursday": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Timetable"
+                                            }
+                                        },
+                                        "friday": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Timetable"
+                                            }
+                                        },
+                                        "saturday": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Timetable"
+                                            }
+                                        },
+                                        "sunday": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Timetable"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/timetables/{id}/details": {
+            "get": {
+                "tags": [
+                    "Timetables"
+                ],
+                "summary": "Get detailed information about a specific class",
+                "operationId": "1adc66ea062baec8df98b49014a40d92",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Class details retrieved successfully"
+                    }
+                }
+            }
+        },
+        "/api/timetables/{id}/report": {
+            "get": {
+                "tags": [
+                    "Timetables"
+                ],
+                "summary": "Get attendance report for a specific class",
+                "operationId": "8542e8ffa0078d8c8d1add50d13f3d6d",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Class report retrieved successfully"
+                    }
+                }
+            }
+        },
+        "/api/timetables/filter": {
+            "get": {
+                "tags": [
+                    "Timetables"
+                ],
+                "summary": "Get filtered timetables by department and day",
+                "operationId": "0989494eecf4874384f62733dfdecbbe",
+                "parameters": [
+                    {
+                        "name": "department_id",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "day_of_week",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Filtered timetables retrieved successfully"
+                    }
+                }
+            }
+        },
+        "/api/register": {
+            "post": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Register a new user",
+                "operationId": "482fd8cbb98dc3225fa0e7ac40c1abe6",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name",
+                                    "email",
+                                    "password",
+                                    "role"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "John Doe"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "john@example.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "password123"
+                                    },
+                                    "role": {
+                                        "type": "string",
+                                        "enum": [
+                                            "staff",
+                                            "student"
+                                        ],
+                                        "example": "student"
+                                    },
+                                    "student_id": {
+                                        "type": "string",
+                                        "example": "STU123"
+                                    },
+                                    "full_name": {
+                                        "type": "string",
+                                        "example": "John Doe"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "User registered successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "User registered successfully"
+                                        },
+                                        "user": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
+        "/api/users": {
+            "get": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Get all users",
+                "operationId": "566aed8efb436ca506e0ef51a032ecd9",
+                "responses": {
+                    "200": {
+                        "description": "List of users",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "id": {
+                                                "type": "string"
+                                            },
+                                            "name": {
+                                                "type": "string"
+                                            },
+                                            "email": {
+                                                "type": "string"
+                                            },
+                                            "role": {
+                                                "type": "string"
+                                            },
+                                            "created_at": {
+                                                "type": "string",
+                                                "format": "date-time"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Timetable": {
+                "required": [
+                    "id",
+                    "subject",
+                    "subject_code",
+                    "instructor_name",
+                    "department_id",
+                    "day_of_week",
+                    "start_time",
+                    "end_time",
+                    "room"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "subject": {
+                        "type": "string"
+                    },
+                    "subject_code": {
+                        "type": "string"
+                    },
+                    "instructor_name": {
+                        "type": "string"
+                    },
+                    "department_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "day_of_week": {
+                        "type": "integer",
+                        "maximum": 6,
+                        "minimum": 0
+                    },
+                    "start_time": {
+                        "type": "string",
+                        "format": "time"
+                    },
+                    "end_time": {
+                        "type": "string",
+                        "format": "time"
+                    },
+                    "room": {
+                        "type": "string"
+                    },
+                    "is_active": {
+                        "type": "boolean"
+                    },
+                    "semester": {
+                        "type": "string"
+                    },
+                    "academic_year": {
+                        "type": "string"
+                    },
+                    "tolerance_minutes": {
+                        "type": "integer"
+                    },
+                    "timezone": {
+                        "type": "string"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "datetime"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "datetime"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "bearerFormat": "JWT",
+                "scheme": "bearer"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Analytics",
+            "description": "API Endpoints for attendance analytics"
+        },
+        {
+            "name": "Attendance",
+            "description": "API Endpoints for attendance management"
+        },
+        {
+            "name": "Authentication",
+            "description": "API Endpoints for staff authentication"
+        },
+        {
+            "name": "Dashboard",
+            "description": "API Endpoints for dashboard statistics"
+        },
+        {
+            "name": "Departments",
+            "description": "API Endpoints for department management"
+        },
+        {
+            "name": "Fingerprints",
+            "description": "API Endpoints for fingerprint management"
+        },
+        {
+            "name": "Instructors",
+            "description": "API Endpoints for instructor class and attendance management"
+        },
+        {
+            "name": "Scanner",
+            "description": "API Endpoints for fingerprint scanner operations"
+        },
+        {
+            "name": "Staff Timetable Management",
+            "description": "API Endpoints for staff to manage timetables"
+        },
+        {
+            "name": "Students",
+            "description": "API Endpoints for student management"
+        },
+        {
+            "name": "Timetables",
+            "description": "API Endpoints for timetable management"
+        },
+        {
+            "name": "Users",
+            "description": "API Endpoints for user management"
+        }
+    ]
+}
